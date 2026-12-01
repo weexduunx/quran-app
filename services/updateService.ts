@@ -17,13 +17,19 @@ export interface AvailableUpdate {
   pageUrl: string;
 }
 
+/**
+ * Build distribué par Google Play (profil EAS « production ») : le règlement Play
+ * interdit de proposer une mise à jour hors du Play Store, donc pas de bannière.
+ */
+export const isPlayStoreBuild = process.env.EXPO_PUBLIC_DISTRIBUTION === 'play';
+
 /** versionCode de l'APK installé (0 si inconnu) */
 export const installedVersionCode = () => Number(appBuild) || 0;
 
 export const updateService = {
   /** Renvoie la mise à jour proposée, ou null (à jour, déjà refusée, hors ligne, iOS…). */
   async check(): Promise<AvailableUpdate | null> {
-    if (Platform.OS !== 'android') return null;
+    if (Platform.OS !== 'android' || isPlayStoreBuild) return null;
     const installed = installedVersionCode();
     if (!installed) return null;
 
