@@ -3,5 +3,17 @@
     "source.fixAll": "explicit",
     "source.organizeImports": "explicit",
     "source.sortMembers": "explicit"
-  }
+  },
+  // Les modules Expo natifs (modules/*/android) ne sont pas des projets Gradle
+  // autonomes : ils sont compilés via le projet android/ généré par prebuild/EAS.
+  // On empêche l'extension Java de VS Code de les importer avec son Gradle par
+  // défaut (8.0.2, incompatible avec Java 21).
+  "java.import.exclusions": [
+    "**/node_modules/**",
+    "**/.metadata/**",
+    "**/archetype-resources/**",
+    "**/META-INF/maven/**",
+    "**/modules/*/android/**"
+  ],
+  "java.import.gradle.enabled": false
 }

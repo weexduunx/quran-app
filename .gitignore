@@ -44,3 +44,6 @@ app-example
 
 # Enregistrements d’origine des adhans (versions optimisées : assets/notification-sounds)
 assets/sounds/
+
+# Gradle (modules natifs)
+.gradle/
